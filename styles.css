@@ -646,3 +646,20 @@ details.more ul li { margin-bottom: 6px; }
 .life-bg img { opacity: 1; }
 @media (max-width: 720px) { .life-bg-caption { left: 12px; } }
 @media (max-width: 720px) { .life-hero.has-bg { padding-bottom: 92px; } .life-bg-caption { gap: 2px 6px; } }
+
+/* Life page: the "Play" card */
+.play-card {
+  display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); color: var(--text); max-width: 640px;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.play-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.play-card .mini { display: grid; grid-template-columns: repeat(3, 30px); gap: 4px; flex: none; }
+.play-card .mini span { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; font: 800 14px/1 Inter, sans-serif; border: 2px solid #2c3a55; }
+.play-card .mini .c { background: #fb923c; border-color: #fb923c; color: #1a0f08; }
+.play-card .mini .p { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.play-card .mini .a { background: #263247; border-color: #263247; color: #c4cddb; }
+.play-card h3 { font-size: 18px; margin: 0 0 4px; }
+.play-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.play-card .go { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--accent); font-size: 14px; }
+@media (max-width: 480px) { .play-card { flex-direction: column; align-items: flex-start; } }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shobdo · a daily word game · Amit Roy</title>
+  <meta name="description" content="Shobdo (শব্দ, Bengali for 'word'): guess the five-letter word in six tries. A new word every day.">
+  <link rel="canonical" href="https://amitroy.app/life/shobdo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shobdo · a daily word game">
+  <meta property="og:description" content="Guess the five-letter word in six tries. A new word every day.">
+  <meta property="og:url" content="https://amitroy.app/life/shobdo/">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="shobdo.css">
+</head>
+<body class="life sb-page">
+  <a class="skip" href="#board">Skip to the game</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../" aria-label="Amit Roy, home">AR<span>.</span></a>
+      <nav aria-label="Sections">
+        <span class="switch" role="group" aria-label="Site section" data-active="life">
+          <a class="sw-work" href="../../">Work</a>
+          <a class="sw-life" href="../" aria-current="page">Life</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="sb-main">
+    <div class="sb-top">
+      <a class="sb-back" href="../" aria-label="Back to Life">←</a>
+      <h1 class="sb-title">Shobdo <span class="bn" lang="bn">শব্দ</span></h1>
+      <div class="sb-icons">
+        <button type="button" class="sb-icon" id="btn-help" aria-label="How to play" title="How to play">?</button>
+        <button type="button" class="sb-icon" id="btn-stats" aria-label="Statistics" title="Statistics">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sb-mode" role="group" aria-label="Game mode">
+      <button type="button" id="mode-daily" aria-pressed="true">Daily <span id="daily-no"></span></button>
+      <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
+    </div>
+
+    <div class="sb-board" id="board" role="group" aria-label="Guesses" tabindex="-1"></div>
+
+    <div class="sb-end" id="endbar" hidden></div>
+
+    <div class="sb-keys" id="keys" aria-label="Keyboard"></div>
+
+    <div class="sb-toasts" id="toasts" aria-live="assertive" role="status"></div>
+    <p class="sb-sr" id="announce" aria-live="polite"></p>
+  </main>
+
+  <dialog class="sb-dialog" id="dlg-help" aria-labelledby="help-title">
+    <button type="button" class="sb-close" data-close aria-label="Close">×</button>
+    <h2 id="help-title">How to play</h2>
+    <p>Guess the hidden <strong>five-letter word</strong> in <strong>six tries</strong>. Type a word and press <kbd>Enter</kbd>. After each guess, the tiles change colour:</p>
+    <div class="sb-example" aria-hidden="true">
+      <span class="tile" data-state="correct">B</span><span class="tile" data-state="filled">R</span><span class="tile" data-state="filled">E</span><span class="tile" data-state="filled">A</span><span class="tile" data-state="filled">D</span>
+    </div>
+    <p><span class="sw sw-correct"></span><strong>Orange</strong>: the letter is in the word, in the right spot (B).</p>
+    <div class="sb-example" aria-hidden="true">
+      <span class="tile" data-state="filled">M</span><span class="tile" data-state="filled">A</span><span class="tile" data-state="present">N</span><span class="tile" data-state="filled">G</span><span class="tile" data-state="filled">O</span>
+    </div>
+    <p><span class="sw sw-present"></span><strong>Blue</strong>: the letter is in the word, but in another spot (N).</p>
+    <div class="sb-example" aria-hidden="true">
+      <span class="tile" data-state="filled">T</span><span class="tile" data-state="filled">I</span><span class="tile" data-state="filled">G</span><span class="tile" data-state="absent">E</span><span class="tile" data-state="filled">R</span>
+    </div>
+    <p><span class="sw sw-absent"></span><strong>Grey</strong>: the letter is not in the word (E).</p>
+    <p class="sb-note"><strong>Daily</strong> gives everyone the same word, with a new one at midnight. <strong>Practice</strong> gives you unlimited random words and doesn't affect your stats. Letters can repeat.</p>
+    <p class="sb-note"><em>Shobdo</em> (<span lang="bn">শব্দ</span>) means <em>word</em> in Bengali.</p>
+  </dialog>
+
+  <dialog class="sb-dialog" id="dlg-stats" aria-labelledby="stats-title">
+    <button type="button" class="sb-close" data-close aria-label="Close">×</button>
+    <h2 id="stats-title">Statistics</h2>
+    <div class="sb-stats">
+      <div><b id="st-played">0</b><span>Played</span></div>
+      <div><b id="st-win">0</b><span>Win %</span></div>
+      <div><b id="st-streak">0</b><span>Current streak</span></div>
+      <div><b id="st-max">0</b><span>Best streak</span></div>
+    </div>
+    <h3>Guesses</h3>
+    <ol class="sb-dist" id="st-dist"></ol>
+    <div class="sb-next" id="st-next" hidden>
+      <div><span>Next word in</span><b id="st-countdown">--:--:--</b></div>
+      <button type="button" class="sb-btn" id="btn-share">Share result</button>
+    </div>
+    <p class="sb-note">Stats are saved in this browser only.</p>
+  </dialog>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Amit Roy · <a href="../../">Work</a> · <a href="../">Life</a></div>
+  </footer>
+
+  <script src="words.js"></script>
+  <script src="shobdo.js"></script>
+  <script>
+    // Visit amitroy.app/#toggle-goatcounter once in a browser to stop (or restart) counting your own visits there.
+    if (location.hash === '#toggle-goatcounter') {
+      try {
+        if (localStorage.getItem('skipgc') === 't') { localStorage.removeItem('skipgc'); alert('Visit counting is ON again in this browser.'); }
+        else { localStorage.setItem('skipgc', 't'); alert('Your visits are no longer counted in this browser.'); }
+      } catch (e) {}
+    }
+  </script>
+  <script data-goatcounter="https://amitroy1234u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
