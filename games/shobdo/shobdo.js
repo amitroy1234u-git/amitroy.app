@@ -383,7 +383,7 @@
 
   function shareText() {
     var lines = game.guesses.map(function (g) { return score(g, game.answer).map(function (s) { return EMOJI[s]; }).join(''); });
-    return 'Shobdo #' + (game.day + 1) + ' ' + (game.won ? game.guesses.length : 'X') + '/' + TRIES + '\n\n' + lines.join('\n') + '\n\namitroy.app/life/shobdo/';
+    return 'Shobdo #' + (game.day + 1) + ' ' + (game.won ? game.guesses.length : 'X') + '/' + TRIES + '\n\n' + lines.join('\n') + '\n\namitroy.app/games/shobdo/';
   }
   function copyFallback(text) {
     var ta = document.createElement('textarea');

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games · Amit Roy</title>
+  <meta name="description" content="Small browser games by Amit Roy. No sign-up, no ads, just play.">
+  <link rel="canonical" href="https://amitroy.app/games/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Games · Amit Roy">
+  <meta property="og:description" content="Small browser games. No sign-up, no ads, just play.">
+  <meta property="og:url" content="https://amitroy.app/games/">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="games">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="Amit Roy, home">AR<span>.</span></a>
+      <nav aria-label="Sections">
+        <span class="switch" role="group" aria-label="Site section" data-active="games">
+          <a class="sw-work" href="../">Work</a>
+          <a class="sw-life" href="../life/">Life</a>
+          <a class="sw-games" href="./" aria-current="page">Games</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="games-hero">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="wrap">
+        <h1>Games</h1>
+        <p class="lede">Small games I build for fun. They run right in your browser, with no sign-up and no ads. Just play.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 8px;">
+      <div class="wrap">
+        <div class="games-grid">
+          <a class="play-card" href="shobdo/">
+            <span class="mini" aria-hidden="true"><span class="c">S</span><span class="a">H</span><span class="p">O</span><span class="a">B</span><span class="c">D</span><span class="p">O</span></span>
+            <div>
+              <h3>Shobdo <span lang="bn">শব্দ</span></h3>
+              <p>A daily word game: guess the five-letter word in six tries. A new word every day, plus unlimited practice.</p>
+              <span class="go">Play now →</span>
+            </div>
+          </a>
+          <div class="play-card soon" aria-label="More games coming soon">
+            <span class="mini" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></span>
+            <div>
+              <h3>More coming soon</h3>
+              <p>New games will appear here as I build them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Amit Roy · <a href="../">Work</a> · <a href="../life/">Life</a> · <a href="./">Games</a></div>
+  </footer>
+  <script>
+    // Visit amitroy.app/#toggle-goatcounter once in a browser to stop (or restart) counting your own visits there.
+    if (location.hash === '#toggle-goatcounter') {
+      try {
+        if (localStorage.getItem('skipgc') === 't') { localStorage.removeItem('skipgc'); alert('Visit counting is ON again in this browser.'); }
+        else { localStorage.setItem('skipgc', 't'); alert('Your visits are no longer counted in this browser.'); }
+      } catch (e) {}
+    }
+  </script>
+  <script data-goatcounter="https://amitroy1234u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
