@@ -48,6 +48,15 @@
   font: 800 calc(var(--tile) * .5)/1 Inter, sans-serif; text-transform: uppercase; user-select: none;
 }
 .tile[data-state="filled"] { border-color: var(--sb-edge-filled); }
+.tile, .key { position: relative; }
+.tile[data-hint]::after, .key[data-hint]::after {
+  content: attr(data-hint); position: absolute; top: 3px; right: 4px;
+  font: 800 11px/1 Inter, sans-serif; letter-spacing: 0; text-transform: none; opacity: .85;
+}
+.sb-board .tile[data-hint]::after { font-size: clamp(9px, calc(var(--tile) * .22), 13px); }
+.key[data-hint]::after { top: 2px; right: 3px; font-size: 9px; }
+.sb-example .tile[data-hint]::after { top: 2px; right: 3px; font-size: 8px; }
+.sb-example .tile { font-size: 17px; }
 .tile[data-state="correct"] { background: var(--sb-correct); border-color: var(--sb-correct); color: var(--sb-correct-ink); box-shadow: 0 0 18px rgba(251, 146, 60, .35); }
 .tile[data-state="present"] { background: var(--sb-present); border-color: var(--sb-present); color: var(--sb-present-ink); }
 .tile[data-state="absent"]  { background: var(--sb-absent);  border-color: var(--sb-absent);  color: var(--sb-absent-ink); }

@@ -33,6 +33,23 @@
     return res;
   }
 
+  function countOf(word, c) { var n = 0; for (var i = 0; i < word.length; i++) if (word[i] === c) n++; return n; }
+
+  // Repeated-letter hint: if the answer has a letter more times than this guess has coloured,
+  // the first coloured copy of that letter gets the total count (e.g. 2 -> shown as "×2").
+  function hints(guess, answer, res) {
+    var out = [0, 0, 0, 0, 0], seen = {};
+    for (var i = 0; i < LEN; i++) {
+      var c = guess[i];
+      if (res[i] === 'absent' || seen[c]) continue;
+      seen[c] = true;
+      var total = countOf(answer, c), shown = 0;
+      for (var j = 0; j < LEN; j++) if (guess[j] === c && res[j] !== 'absent') shown++;
+      if (total > shown) out[i] = total;
+    }
+    return out;
+  }
+
   function dayIndex(d) {
     d = d || new Date();
     var n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
@@ -73,7 +90,7 @@
   function liveStreak(s, today) { return s.lastWon >= today - 1 ? s.streak : 0; }
 
   // Exposed for automated tests only.
-  window.ShobdoTest = { score: score, dayIndex: dayIndex, answerFor: answerFor, isWord: isWord, recordResult: recordResult, getStats: getStats, liveStreak: liveStreak };
+  window.ShobdoTest = { score: score, hints: hints, dayIndex: dayIndex, answerFor: answerFor, isWord: isWord, recordResult: recordResult, getStats: getStats, liveStreak: liveStreak };
 
   /* ---------- DOM ---------- */
 
@@ -152,11 +169,11 @@
   function renderAll() {
     for (var r = 0; r < TRIES; r++) {
       rows[r].classList.remove('shake');
-      var g = game.guesses[r], res = g ? score(g, game.answer) : null;
+      var g = game.guesses[r], res = g ? score(g, game.answer) : null, hs = g ? hints(g, game.answer, res) : null;
       for (var t = 0; t < LEN; t++) {
         var el = tiles[r][t];
         el.className = 'tile'; el.style.animationDelay = '';
-        if (g) { setTile(el, g[t], res[t]); }
+        if (g) { setTile(el, g[t], res[t], hs[t]); }
         else if (r === game.guesses.length && game.current[t]) { setTile(el, game.current[t], 'filled'); }
         else { setTile(el, '', 'empty'); }
       }
@@ -168,11 +185,12 @@
     renderEnd();
   }
 
-  function setTile(el, letter, state) {
+  function setTile(el, letter, state, count) {
     el.textContent = letter ? letter.toUpperCase() : '';
     el.setAttribute('data-state', state);
+    if (count > 1) el.setAttribute('data-hint', '×' + count); else el.removeAttribute('data-hint');
     var name = { correct: 'correct spot', present: 'in the word, wrong spot', absent: 'not in the word' }[state];
-    if (letter && name) el.setAttribute('aria-label', letter.toUpperCase() + ', ' + name);
+    if (letter && name) el.setAttribute('aria-label', letter.toUpperCase() + ', ' + name + (count > 1 ? ', appears ' + count + ' times in the word' : ''));
     else el.removeAttribute('aria-label');
   }
 
@@ -183,8 +201,11 @@
       for (var i = 0; i < LEN; i++) if (!best[g[i]] || RANK[res[i]] > RANK[best[g[i]]]) best[g[i]] = res[i];
     }
     Object.keys(keyBtns).forEach(function (k) {
-      var st = best[k];
+      var st = best[k], n = countOf(game.answer, k);
       if (st) keyBtns[k].setAttribute('data-state', st); else keyBtns[k].removeAttribute('data-state');
+      // once a letter has been found, the key also shows how many times it appears (if more than once)
+      if ((st === 'correct' || st === 'present') && n > 1) keyBtns[k].setAttribute('data-hint', '×' + n);
+      else keyBtns[k].removeAttribute('data-hint');
     });
   }
 
@@ -248,7 +269,7 @@
     if (w.length < LEN) return reject('Not enough letters');
     if (!isWord(w)) return reject('Not in word list');
 
-    var r = game.guesses.length, res = score(w, game.answer), g = game;
+    var r = game.guesses.length, res = score(w, game.answer), hs = hints(w, game.answer, res), g = game;
     g.guesses.push(w); g.current = '';
     g.won = w === g.answer; g.done = g.won || g.guesses.length >= TRIES;
     persist();
@@ -260,7 +281,7 @@
       var el = tiles[r][i];
       later(function () {
         if (flip) el.classList.add('flip');
-        later(function () { setTile(el, w[i], res[i]); }, flip / 2);
+        later(function () { setTile(el, w[i], res[i], hs[i]); }, flip / 2);
         later(function () { el.classList.remove('flip'); }, flip);
       }, i * step);
     })(i);
@@ -268,7 +289,7 @@
     later(function () {
       locked = false;
       paintKeys(r + 1);
-      announce.textContent = w.toUpperCase() + ': ' + res.map(function (s, i) { return w[i].toUpperCase() + ' ' + { correct: 'correct', present: 'wrong spot', absent: 'not in word' }[s]; }).join(', ') + '.';
+      announce.textContent = w.toUpperCase() + ': ' + res.map(function (s, i) { return w[i].toUpperCase() + ' ' + { correct: 'correct', present: 'wrong spot', absent: 'not in word' }[s] + (hs[i] > 1 ? ' (appears ' + hs[i] + ' times)' : ''); }).join(', ') + '.';
       if (!g.done) return;
       if (g.won) {
         toast(PRAISE[g.guesses.length - 1], 1800);
@@ -401,6 +422,8 @@
   function checkNewDay() { if (mode === 'daily' && !locked && game && dayIndex() !== game.day) startDaily(); }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checkNewDay(); });
   window.addEventListener('focus', checkNewDay);
+
+  window.ShobdoTest.practiceWith = function (word) { startPractice(); game = newGame(word, [], null); renderAll(); };
 
   startDaily();
   if (!load(K_HELP) && !game.guesses.length) openDialog($('dlg-help'));
