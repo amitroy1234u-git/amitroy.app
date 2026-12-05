@@ -145,3 +145,10 @@
 @media (prefers-reduced-motion: reduce) {
   .tile.pop, .tile.flip, .tile.win, .row.shake { animation: none; }
 }
+
+/* Mode + language row (shared by English and Bengali versions) */
+.sb-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.sb-lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.sb-lang a { font: 600 13px/1 Inter, "Noto Sans Bengali", sans-serif; color: var(--muted); padding: 8px 12px; border-radius: 999px; }
+.sb-lang a:hover { color: var(--text); text-decoration: none; }
+.sb-lang a[aria-current="page"] { background: var(--bg-alt); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }

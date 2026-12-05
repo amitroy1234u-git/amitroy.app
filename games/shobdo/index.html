@@ -14,7 +14,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@600&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="shobdo.css">
 </head>
@@ -46,9 +46,15 @@
       </div>
     </div>
 
-    <div class="sb-mode" role="group" aria-label="Game mode">
-      <button type="button" id="mode-daily" aria-pressed="true">Daily <span id="daily-no"></span></button>
-      <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
+    <div class="sb-bar">
+      <div class="sb-mode" role="group" aria-label="Game mode">
+        <button type="button" id="mode-daily" aria-pressed="true">Daily <span id="daily-no"></span></button>
+        <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
+      </div>
+      <nav class="sb-lang" aria-label="Language">
+        <a href="./" aria-current="page">English</a>
+        <a href="../shobdo-bangla/" lang="bn">বাংলা</a>
+      </nav>
     </div>
 
     <div class="sb-board" id="board" role="group" aria-label="Guesses" tabindex="-1"></div>

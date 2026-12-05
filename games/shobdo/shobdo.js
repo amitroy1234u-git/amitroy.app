@@ -327,6 +327,7 @@
     var b = e.target.closest('.key');
     if (!b) return;
     b.blur();
+    if (anyDialogOpen()) return;
     handleKey(b.getAttribute('data-key'));
   });
 

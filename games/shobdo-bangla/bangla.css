@@ -1,0 +1,54 @@
+/* শব্দ (বাংলা): overrides on top of ../shobdo/shobdo.css */
+.sb-bn {
+  --tile: clamp(38px, calc((100vh - 575px) / 6), 62px);
+  --bn-font: "Noto Sans Bengali", "Noto Serif Bengali", "Kohinoor Bangla", "Bangla MN", sans-serif;
+}
+@supports (height: 100svh) {
+  .sb-bn { --tile: clamp(38px, calc((100svh - 575px) / 6), 62px); }
+}
+
+.sb-bn .sb-title .bn-title { font-family: var(--bn-font); font-weight: 700; font-size: 26px; }
+.sb-bn .sb-title .sub { font-family: var(--bn-font); font-weight: 600; font-size: 15px; color: var(--accent); margin-left: 4px; }
+.sb-bn .sb-main, .sb-bn .sb-dialog, .sb-bn .sb-mode button, .sb-bn .sb-btn, .sb-bn .toast, .sb-bn .sb-end p { font-family: var(--bn-font); }
+
+/* 4 tiles per row */
+.sb-bn .sb-board .row { grid-template-columns: repeat(4, var(--tile)); }
+.sb-bn .tile { font: 600 calc(var(--tile) * .44)/1.1 var(--bn-font); text-transform: none; padding-top: .06em; }
+.sb-bn .tile.long { font-size: calc(var(--tile) * .34); }
+.sb-bn .sb-example .tile { font-size: 16px; }
+
+/* extra state: right consonant in this spot, different vowel sign / form */
+.tile[data-state="partial"] {
+  background: rgba(251, 146, 60, .14); border: 3px solid var(--sb-correct); color: var(--sb-correct);
+}
+
+/* Bengali keyboard: 7 rows */
+.sb-bn .sb-keys { gap: 6px; }
+.sb-bn .krow { gap: 4px; padding: 0 !important; }
+.sb-bn .key { height: 40px; max-width: 42px; font: 600 16px/1 var(--bn-font); text-transform: none; padding-top: 2px; }
+.sb-bn .key.mark { background: #17213a; color: #cdd6e4; font-size: 17px; }
+.sb-bn .krow-7 .key { max-width: 170px; flex: 1 1 0; height: 42px; font-size: 14px; }
+.sb-bn .key[data-hint]::after { font-family: Inter, sans-serif; }
+
+.sb-bn .sb-dialog h3 { font-family: var(--bn-font); letter-spacing: 0; text-transform: none; font-size: 15px; }
+.sb-bn .sb-stats span { font-family: var(--bn-font); }
+
+@media (max-width: 380px) {
+  .sb-bn .key { height: 38px; font-size: 15px; }
+  .sb-bn .krow { gap: 3px; }
+}
+
+/* Short screens (e.g. iPhone SE): tighten everything so the whole keyboard stays visible */
+@media (max-height: 760px) {
+  .sb-bn .sb-main { padding-top: 8px; padding-bottom: 8px; gap: 7px; }
+  .sb-bn .sb-icon, .sb-bn .sb-back { width: 32px; height: 32px; }
+  .sb-bn .sb-mode button, .sb-bn .sb-lang a { padding-top: 6px; padding-bottom: 6px; }
+  .sb-bn .sb-board, .sb-bn .sb-board .row { gap: 4px; }
+  .sb-bn .sb-keys { gap: 4px; }
+  .sb-bn .key { height: 33px; font-size: 15px; }
+  .sb-bn .krow-7 .key { height: 34px; }
+  .sb-bn { --tile: clamp(30px, calc((100vh - 440px) / 6), 62px); }
+}
+@supports (height: 100svh) {
+  @media (max-height: 760px) { .sb-bn { --tile: clamp(30px, calc((100svh - 440px) / 6), 62px); } }
+}
