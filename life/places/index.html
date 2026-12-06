@@ -44,6 +44,22 @@
       </div>
     </section>
 
+    <section class="section tmap-sec">
+      <div class="wrap">
+        <div class="tmap">
+          <div class="tmap-head">
+            <p class="tmap-title"><strong><span id="tmap-count">21</span> countries</strong> in photos. Tap a pin or a country to see its photo.</p>
+          </div>
+          <div class="tmap-stage">
+            <svg id="tmap-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="tmap-tip" id="tmap-tip" hidden></div>
+            <button type="button" class="tmap-back" id="tmap-back" hidden>&larr; World</button>
+          </div>
+          <ul class="tmap-chips" id="tmap-chips" aria-label="Open a country's photo"></ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top: 8px;">
       <div class="wrap">
         <ul class="places">
@@ -251,6 +267,8 @@
 
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
     <button class="lb-close" type="button" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
     <img alt="">
     <p class="lb-caption"></p>
   </dialog>
@@ -265,18 +283,41 @@
       var lb = document.getElementById('lightbox');
       if (!lb || typeof lb.showModal !== 'function') return;
       var img = lb.querySelector('img'), cap = lb.querySelector('.lb-caption');
-      document.querySelectorAll('.place-photo').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var place = btn.closest('.place');
-          img.src = btn.dataset.full;
-          img.alt = btn.querySelector('img').alt;
-          cap.textContent = place.querySelector('.place-country').textContent.trim() + ' · ' + place.querySelector('.place-where').textContent;
-          lb.showModal();
-        });
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.place-photo')), idx = 0;
+      function show(i) {
+        if (!btns.length) return;
+        idx = (i + btns.length) % btns.length;
+        var btn = btns[idx], place = btn.closest('.place');
+        img.src = btn.dataset.full;
+        img.alt = btn.querySelector('img').alt;
+        cap.textContent = place.querySelector('.place-country').textContent.trim() + ' · ' + place.querySelector('.place-where').textContent;
+        if (!lb.open) lb.showModal();
+      }
+      btns.forEach(function (btn, i) { btn.addEventListener('click', function () { show(i); }); });
+      // used by the travel map
+      window.openPlace = function (file) {
+        for (var i = 0; i < btns.length; i++) if (btns[i].dataset.full === file) { show(i); return true; }
+        return false;
+      };
+      lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+      lb.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
       });
+      var sx = null, sy = null;
+      lb.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        sx = sy = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
       lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-close')) lb.close(); });
     })();
   </script>
+  <script src="worldmap.js"></script>
+  <script src="travelmap.js"></script>
   <script>
     // Visit amitroy.app/#toggle-goatcounter once in a browser to stop (or restart) counting your own visits there.
     if (location.hash === '#toggle-goatcounter') {

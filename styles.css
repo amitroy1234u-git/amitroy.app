@@ -699,3 +699,51 @@ body.games {
 .play-links .go:hover { text-decoration: underline; }
 .play-links .go[lang="bn"] { font-family: "Noto Sans Bengali", sans-serif; }
 div.play-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+/* ---------- Places: interactive travel map ---------- */
+.tmap-sec { padding-top: 4px; padding-bottom: 8px; }
+.tmap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; }
+.tmap-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tmap-title { margin: 0; color: var(--muted); font-size: 15px; }
+.tmap-title strong { color: var(--text); }
+.tmap-stage { position: relative; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #0f1b33 0%, #0a1222 70%); }
+#tmap-svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 431; touch-action: manipulation; }
+.tm-c { fill: #1d2a44; stroke: #0b1120; stroke-width: .6; vector-effect: non-scaling-stroke; }
+.tm-v { fill: color-mix(in srgb, var(--accent) 62%, #1d2a44); cursor: pointer; transition: fill .2s ease; }
+.tm-v:hover { fill: var(--accent); }
+.tm-pin { cursor: pointer; }
+.tm-hit { fill: transparent; }
+.tm-dot { fill: #fff7ed; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: fill .15s ease; }
+.tm-pin:hover .tm-dot { fill: var(--accent); }
+#tmap-svg:not(.is-europe) .tm-eu { display: none; }
+#tmap-svg.is-europe .tm-cluster { display: none; }
+.tm-cluster { cursor: pointer; }
+.tm-cluster circle { fill: var(--accent); stroke: #fff7ed; stroke-width: 2.5; vector-effect: non-scaling-stroke; animation: tm-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tm-cluster text { fill: var(--accent-ink); font-family: Inter, sans-serif; font-weight: 800; pointer-events: none; }
+@keyframes tm-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.tmap-tip { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap;
+  background: var(--text); color: var(--bg); font: 700 13px/1 Inter, sans-serif; padding: 7px 10px; border-radius: 7px; box-shadow: var(--shadow); }
+.tmap-tip[hidden] { display: none; }
+.tmap-back { position: absolute; bottom: 10px; left: 10px; z-index: 2; border: 1px solid var(--line); background: rgba(11, 17, 32, .85); color: var(--text);
+  font: 600 13px/1 Inter, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
+.tmap-back:hover { border-color: var(--accent); color: var(--accent); }
+.tmap-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tmap-back[hidden] { display: none; }
+.tmap-chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tmap-chip { border: 1px solid var(--line); background: var(--bg-alt); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: 600 13px/1.2 Inter, sans-serif; }
+.tmap-chip:hover { border-color: var(--accent); color: var(--accent); }
+.tmap-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tm-cluster circle { animation: none; } }
+@media (max-width: 720px) {
+  .tmap { padding: 14px 12px 12px; }
+  .tmap-chip { padding: 6px 10px; font-size: 12.5px; }
+}
+
+/* lightbox: previous / next */
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(11, 17, 32, .72); color: #fff; font: 400 30px/1 Inter, sans-serif; display: grid; place-items: center; padding-bottom: 4px; }
+.lb-nav:hover { background: rgba(11, 17, 32, .92); }
+.lb-prev { left: 10px; }
+.lb-next { right: 10px; }
+@media (max-width: 720px) { .tmap-back { bottom: 6px; left: 6px; padding: 6px 10px; font-size: 12px; } }
