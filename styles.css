@@ -694,3 +694,8 @@ body.games {
 .play-card[lang="bn"] h3, .play-card[lang="bn"] p, .play-card[lang="bn"] .go, .play-card[lang="bn"] .mini span { font-family: "Noto Sans Bengali", sans-serif; }
 .play-card .mini .pt { background: rgba(251, 146, 60, .14); border-color: #fb923c; color: #fb923c; }
 .play-card .tagline-bn { font-size: 14px; font-weight: 600; color: var(--accent); margin-left: 4px; }
+.play-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.play-links .go { margin-top: 0; }
+.play-links .go:hover { text-decoration: underline; }
+.play-links .go[lang="bn"] { font-family: "Noto Sans Bengali", sans-serif; }
+div.play-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
